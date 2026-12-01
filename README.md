@@ -1,11 +1,11 @@
 # 양자컴퓨팅 이론 및 실습 (12시간 집중 부트캠프) - Day 4
 
-본 저장소는 **[양자컴퓨팅 이론 및 실습]** 4주(총 12시간) 집중 강좌 중 **4주차 (Day 4: QubitSquare 산업용 웹 양자 플랫폼 종합 실습)** 공식 학생용 실습 및 배포 저장소입니다.  
-강의 슬라이드, Day 4 렉처노트 및 참조 실습 파일(Jupyter Notebook), 원클릭 구동 스크립트가 포함되어 있습니다.
+본 저장소는 **[양자컴퓨팅 이론 및 실습]** 4주(총 12시간) 집중 강좌 중 **4주차 (Day 4: QAOA 최적화 원리 및 QubitSquare 산업용 웹 양자 플랫폼 실습)** 공식 학생용 실습 및 배포 저장소입니다.  
+인터랙티브 HTML 슬라이드, Day 4 렉처노트, 참조 실습 파일(Jupyter Notebook), 원클릭 구동 스크립트가 포함되어 있습니다.
 
 - **강사**: 서상협 ((주)큐렌스 / QRens)
-- **주제**: 4주차 - QubitSquare 산업용 웹 양자 플랫폼 종합 실습 및 결과 비교
-- **플랫폼 접속**: 별도 설치 없이 웹 브라우저로 QubitSquare 접속 후 드래그 앤 드롭 실습
+- **주제**: 4주차 - 가중치 Max-Cut QAOA · COBYLA 최적화 및 QubitSquare 웹 플랫폼 실습
+- **플랫폼 접속**: 별도 설치 없이 웹 브라우저로 `docs/day4_slides.html` 열람 및 QubitSquare 접속 실습
 
 ---
 
@@ -41,9 +41,9 @@ cd quantum-computing-bootcamp-2026-day4
 ## 📂 폴더 구조 안내
 
 ```text
-├── docs/                               # 강의 교재 및 참고 문서 (PDF)
-│   ├── day4_qubitsquare.pdf            # Day 4 강의 슬라이드 (QubitSquare 플랫폼 종합 실습)
-│   └── lecture_notes_day4.pdf          # Day 4 핵심 플랫폼 아키텍처 집중 렉처노트
+├── docs/                               # 강의 교재 및 참고 문서
+│   ├── day4_slides.html                # Day 4 인터랙티브 HTML 슬라이드 (100% 오프라인, QAOA & COBYLA 3D 시연)
+│   └── lecture_notes_day4.pdf          # Day 4 렉처노트 (QAOA 이론 · COBYLA · QubitSquare 아키텍처)
 │
 ├── hands_on/                           # 실습 코드 (참조 모델)
 │   └── day4_qubitsquare.ipynb          # [Day 4 참조 실습] 자동 측정, 엔디언 변환, Compare 알고리즘
@@ -57,8 +57,8 @@ cd quantum-computing-bootcamp-2026-day4
 ---
 
 ## 💡 Day 4 핵심 학습 내용
-- **Session 1**: 코딩 장벽과 웹 GUI 당위성, QubitSquare 6단계 데이터 계층, 5대 Puzzle Pieces, Bell 회로 조립 및 QPlayer 서버 100샷 실행
-- **Session 2**: Duplicate 실험 분기, 2-qubit Grover 1,000샷 서버 실행, Compare 다중 런(100샷 vs 1,000샷) 통계 오차 수렴 비교, 산업 문제 템플릿(Max-Cut, TSP)
+- **1부 (75분, QAOA 이론 및 시연)**: 가중치 5노드 Max-Cut, $Z \cdot X$ 역할 및 $H_C, H_B$ 구성, 단열 정리 · 리-트로터 공식, 32개 전체 상태 복소 각도 시연, COBYLA 3D 평면 원리 및 3D 곡면 탐색 시연, TSP 페널티 QUBO 확장
+- **2부 (75분, QubitSquare 라이브 실습)**: 6단계 데이터 계층, Bell 회로 100샷 실행, `Duplicate` 복제 및 2-qubit Grover 1,000샷 실행, `Compare` 다중 비교, Max-Cut · TSP 산업 템플릿(`Convert to gates` 주의)
 
 ---
 

@@ -73,9 +73,9 @@
     left=8pt, right=8pt, top=8pt, bottom=8pt
 }
 
-\title{\textbf{\Huge ‘양자컴퓨팅 이론\&실습 4주 부트캠프’}\\[0.4em]
-\LARGE Day 4 공식 강의노트: QubitSquare 산업용 웹 양자 플랫폼 종합 실습\\[0.2em]
-\large 노코드 웹 GUI 플랫폼을 통한 양자 회로 조립, 클라우드 QPlayer 실행 및 Compare 분석}
+\title{\textbf{\Huge `양자컴퓨팅 이론\&실습 4주 부트캠프'}\\[0.4em]
+\LARGE Day 4 공식 강의노트: QAOA 최적화 원리와 QubitSquare 웹 플랫폼 실습\\[0.2em]
+\large 가중치 Max-Cut QAOA $\cdot$ COBYLA 하이브리드 최적화 및 QubitSquare 클라우드 실습}
 \author{\textbf{강사}: 서상협 ((주)큐렌스 / QRens)}
 \date{2026년 12월 04일}
 
@@ -84,74 +84,108 @@
 \maketitle
 
 \begin{abstract}
-본 강의노트는 4주 부트캠프의 최종일(Day 4) 공식 교재입니다. 1~3일차에서 체득한 선형대수학적 원리와 양자 알고리즘을 바탕으로, 코딩 장벽 없이 산업 도메인 문제를 양자 회로로 전환하고 클라우드 백엔드에서 실행·분석할 수 있도록 설계된 차세대 웹 기반 양자 플랫폼 \textbf{QubitSquare}의 활용법을 정립합니다. 플랫폼의 핵심 아키텍처(Lab $\to$ Design $\to$ Run $\to$ Result $\to$ Compare $\to$ Insight), Design Workspace의 5대 Puzzle Pieces와 3대 편집 규칙, QPlayer Compute Engine 서버 큐 파이프라인과 자동 전체 측정 규칙, 그리고 Compare 다중 런(Run) 비교 분석 및 비즈니스 최적화 템플릿(Max-Cut, TSP) 활용법을 체계적으로 다룹니다.
+본 강의노트는 4주 부트캠프의 마지막 날(Day 4) 공식 교재입니다. 1부에서는 가중치 5노드 Max-Cut 문제를 예제로 삼아 $Z\cdot X$ 연산자의 역할, Cost/Mixer 해밀토니안($H_C, H_B$), 단열 정리와 리-트로터 곱 공식을 통한 QAOA 회로 도출, 미분 없는 고전 최적화기 COBYLA의 3차원 선형 근사 원리, 그리고 제약 조건이 있는 TSP로의 확장을 다룹니다. 2부에서는 웹 기반 노코드 양자 플랫폼 \textbf{QubitSquare}의 6단계 계층, QPlayer 서버 실행 파이프라인, 3대 편집 규칙, \texttt{Compare} 다중 분석 및 산업 최적화 템플릿 활용법을 정리합니다.
 \end{abstract}
 
 \vspace{0.3cm}
 
-\begin{notebox}{Day 4 학습의 3대 핵심 기둥}
+\begin{notebox}{Day 4 구성 요약 (HTML 슬라이드 \texttt{day4\_slides.html} 연계)}
 \begin{enumerate}
-    \item \textbf{[도메인 전문가를 위한 노코드(No-Code) 양자 플랫폼]}: 화학, 금융, 물류 등 도메인 전문가들이 복잡한 Python 가상환경이나 SDK 문법의 장벽 없이 웹 브라우저에서 드래그 앤 드롭으로 알고리즘을 직관적으로 설계하고 시뮬레이션합니다.
-    \item \textbf{[서버 기반 클라우드 실행 파이프라인]}: 회로 조립 후 QPlayer 백엔드 Compute Engine으로 작업을 제출(Submit)하고, 서버 작업 큐(Queue) 상태를 모니터링하며 자동 전체 측정(Auto Full Measurement) 결과를 수신합니다.
-    \item \textbf{[Compare 다중 런 비교와 산업 문제 해결]}: 100샷과 1,000샷의 측정 오차(Shot Noise) 수렴을 단일 화면에서 대조 분석하고, 그래프 분할(Max-Cut) 및 외판원 순회(TSP) 등 현실의 NP-난해 최적화 문제를 해결하는 양자 알고리즘의 응용 흐름을 완결합니다.
+    \item \textbf{1부 (75분, QAOA \& COBYLA 이론 $\cdot$ 시연)}: 가중치 5노드 Max-Cut, $H_C\cdot H_B$ 구성, 단열 정리와 리-트로터 공식, 32개 전체 상태 복소 각도 시연, COBYLA 3D 곡면 $\cdot$ 평면 탐색, TSP 페널티 QUBO 확장.
+    \item \textbf{2부 (75분, QubitSquare 라이브 실습)}: 웹 브라우저 드래그 앤 드롭 회로 조립(Bell 100샷, \texttt{Duplicate} 복제 및 Grover 1,000샷), \texttt{Compare} 표본 오차 비교, Max-Cut $\cdot$ TSP 산업 템플릿 실행.
 \end{enumerate}
 \end{notebox}
 
 % =============================================================================
-\section{왜 GUI 양자 플랫폼인가? 프로그래밍 장벽을 넘어 도메인 실무로}
+\section{가중치 Max-Cut과 두 해밀토니안 \texorpdfstring{$H_C, H_B$}{H\_C, H\_B}}
 % =============================================================================
-양자컴퓨팅의 최종 목적은 물리 실험 자체에 머무는 것이 아니라, 신약 개발 분자 구조 계산, 금융 포트폴리오 리스크 최적화, 물류 공급망 최적화 등 현실 세계의 난치성 문제를 해결하는 데 있습니다.
+Day 3의 Grover 탐색은 정답 $x^*$를 판별하는 오라클이 필요하지만, 현실의 조합 최적화 문제는 최댓값이 얼마인지 미리 알 수 없고 후보 $x$의 점수 $C(x)$만 계산할 수 있습니다. 그래프 $G=(V,E)$의 각 간선 $(u,v)$에 가중치 $w_{uv}$가 주어질 때, 정점마다 비트 $x_u \in \{0,1\}$을 배정해 서로 다른 팀을 잇는 간선 가중치 합을 최대화하는 문제가 \textbf{가중치 Max-Cut}입니다.
+\[
+C(x) = \sum_{(u,v)\in E} w_{uv}\,\mathbf{1}[x_u \neq x_v]
+\]
+본 강좌에서는 5노드 $\cdot$ 7간선 가중치 그래프(총 가중치 20, 최대 절단 17, 최적해 \texttt{00101} 및 \texttt{11010}, 무작위 평균 10.0)를 일관된 예제로 사용합니다.
 
-그러나 도메인 전문가들이 SDK(Qiskit 등)를 직접 사용할 경우:
-\begin{itemize}
-    \item 파이썬 버전 충돌, C++ 컴파일러 의존성, 가상환경 에러
-    \item 복잡한 회로 코딩 및 엔디언(Endianness) 인덱싱 혼란
-    \item 다중 실험 결과(100샷 vs 1,000샷, 노이즈 유무)의 시각적 비교 곤란
-\end{itemize}
-등의 심각한 장벽을 겪게 됩니다. QubitSquare는 설치가 필요 없는 웹 브라우저 환경에서 드래그 앤 드롭 인터페이스와 원클릭 클라우드 분석 환경을 제공함으로써 이러한 장벽을 근본적으로 해소합니다.
+\begin{definition}[$Z, X$의 역할과 Cost/Mixer 해밀토니안]
+단일 큐비트 $Z$는 부호 판독($Z\ket{0}=+\ket{0},\; Z\ket{1}=-\ket{1}$), $X$는 비트 반전($X\ket{0}=\ket{1},\; X\ket{1}=\ket{0},\; X\ket{+}=+\ket{+}$) 역할을 합니다. 두 정점의 비트가 같으면 $Z_u Z_v\ket{x}=+\ket{x}$, 다르면 $-\ket{x}$이므로 다음 두 에르미트 행렬을 정의합니다.
+\[
+H_C \equiv \sum_{(u,v)\in E} w_{uv}\frac{I - Z_u Z_v}{2} \;\Longrightarrow\; H_C\ket{x} = C(x)\ket{x},
+\qquad
+H_B \equiv \sum_{j=0}^{n-1} X_j \;\Longrightarrow\; H_B\ket{s} = n\ket{s}
+\]
+$H_C$의 최대 고유벡터가 Max-Cut 최적해 $\ket{x^*}$이며, $H_B$의 최대 고유벡터는 쉽게 준비할 수 있는 균등 중첩 상태 $\ket{s} = H^{\otimes n}\ket{0}^{\otimes n}$입니다. 또한 $Z$와 $X$가 교환하지 않으므로 $[H_C, H_B] \neq 0$입니다.
+\end{definition}
 
 % =============================================================================
-\section{플랫폼 아키텍처와 계층 구조}
+\section{단열 정리, 리-트로터 공식, 그리고 QAOA 회로 도출}
 % =============================================================================
-QubitSquare 플랫폼은 단일 회로 생성을 넘어 산업 프로젝트의 전체 생애주기를 관리하는 6단계 데이터 계층으로 구성됩니다:
+증명은 생략하고, 수학 $\cdot$ 물리에서 검증된 두 정리의 결과를 이용해 QAOA의 교대 반복 구조를 도출합니다.
 
+\begin{theorem}[단열 정리, Born \& Fock 1928]
+시간 $t \in [0, T]$에 따라 연속적으로 변하는 임의의 에르미트 행렬 $H(t)$가 지배하는 선형 미분방정식 $i\frac{d}{dt}\ket{\psi(t)} = H(t)\ket{\psi(t)}$에서, 초기 상태 $\ket{\psi(0)}$가 $H(0)$의 최대 고유벡터이고 전 구간에서 고유값 간격 $\Delta(t) > 0$가 유지되면, 총 시간 $T$가 충분히 클 때 최종 상태 $\ket{\psi(T)}$는 $H(T)$의 최대 고유벡터에 수렴합니다.
+\end{theorem}
+
+이 일반 정리에서 $H(t) = (1 - t/T)H_B + (t/T)H_C$로 선형 보간하면, $t=0$의 출발점 $\ket{s}$가 $t=T$의 목표점 $\ket{x^*}$로 이동합니다. 이를 양자 게이트로 변환하려면 순수 수학의 \textbf{리-트로터 곱 공식}(Lie 1875, Trotter 1959) $e^{A+B} = \lim_{m\to\infty}(e^{A/m}e^{B/m})^m$을 적용해 두 단계로 분할합니다.
 \begin{enumerate}
-    \item \textbf{Lab (실험실)}: 최상위 프로젝트 컨테이너. 문제 정의 및 관련 실험들의 집합체.
-    \item \textbf{Design (회로 설계)}: 드래그 앤 드롭으로 양자 게이트를 와이어에 배치하는 시각적 캔버스.
-    \item \textbf{Run (실행 요청)}: 선택한 백엔드 엔진(QPlayer Compute Engine)과 샷 수(Shots)를 설정하여 작업 큐에 제출하는 단위.
-    \item \textbf{Result (실행 결과)}: 서버에서 시뮬레이션된 측정 빈도(Counts), 확률 분포(Distribution), 샷 요약 스냅샷.
-    \item \textbf{Compare (비교 분석)}: 2개 이상(최대 8개)의 Result를 단일 차트 및 교차 테이블에서 1:1로 대조하는 핵심 기능.
-    \item \textbf{Insight (산업적 통찰)}: 수치적 비교 결과를 비즈니스 의사결정 보고서로 환원.
+    \item \textbf{시간 분할}: $[0, T]$를 폭 $\Delta t = T/p$인 $p$개 구간($s_k = k/p$)으로 나누면 $\ket{\psi(T)} \approx U_p\cdots U_1\ket{s}$, 여기서 $U_k = \exp\!\big(-i\Delta t[(1-s_k)H_B + s_k H_C]\big)$입니다.
+    \item \textbf{비가환 분리}: $[H_B, H_C] \neq 0$이므로 각 구간 $U_k$의 지수 안 합을 Cost 회전과 Mixer로 분리합니다.
+    \[
+    U_k \approx \underbrace{e^{-i\beta_k H_B}}_{U_B(\beta_k)}\underbrace{e^{-i\gamma_k H_C}}_{U_C(\gamma_k)}, \qquad \gamma_k^{\text{단열}} = \frac{T}{p}\frac{k}{p},\quad \beta_k^{\text{단열}} = \frac{T}{p}\left(1 - \frac{k}{p}\right)
+    \]
 \end{enumerate}
 
-% =============================================================================
-\section{Design Workspace의 5대 구성 요소와 3대 편집 규칙}
-% =============================================================================
-\begin{itemize}
-    \item \textbf{Top Action Bar}: Lab 이동, 실행(Run), Compare 전환 등 프로젝트 네비게이션.
-    \item \textbf{Palette}: 1큐비트 게이트($H, X, Y, Z, S, T$), 2큐비트 게이트($CNOT, CZ, SWAP$), 측정(Measure) 블록 보관소.
-    \item \textbf{Canvas (회로 캔버스)}: 큐비트 와이어와 타임슬라이스 그리드.
-    \item \textbf{Inspector}: 선택된 게이트의 각도 매개변수($\theta, \phi$) 및 세부 속성 실시간 편집기.
-    \item \textbf{Bottom Timeline}: 회로의 시간 축 깊이(Depth)와 게이트 순서 탐색기.
-\end{itemize}
+\textbf{QAOA}(Farhi et al., 2014)는 교대 구조 $\ket{\psi_p(\vec{\gamma},\vec{\beta})} = \prod_{k=1}^p U_B(\beta_k)U_C(\gamma_k)\ket{s}$만 유지하고, 고정된 등차 스케줄 대신 $2p$개 각도 $(\gamma_k, \beta_k) \in \mathbb{R}^{2p}$를 자유 변수로 해방해 작은 $p$에서도 빠른 경로를 찾고 트로터 오차를 보정합니다. $U_C(\gamma)$는 각 기저 $\ket{x}$의 복소 위상 각도만 $-\gamma C(x)$만큼 회전시켜 측정 확률을 바꾸지 못하지만, 뒤따르는 $U_B(\beta)$가 이웃 기저들의 복소 진폭을 간섭시켜 확률 분포를 변화시킵니다.
 
-\begin{notebox}{QubitSquare의 3대 핵심 편집 규칙}
+% =============================================================================
+\section{고전 최적화기 COBYLA와 TSP로의 확장}
+% =============================================================================
+각도 $(\vec{\gamma}, \vec{\beta})$에 따라 기댓값 $F(\vec{\gamma}, \vec{\beta}) = \bra{\psi_p}H_C\ket{\psi_p}$가 봉우리와 골짜기를 이루므로, 양자 회로의 측정 평균을 고전 최적화기에 넘기는 하이브리드 루프를 구성합니다.
+
+\textbf{COBYLA}(Constrained Optimization By Linear Approximation, Powell 1994)는 도함수 $\nabla F$ 없이 함수값만으로 탐색하는 블랙박스 최적화 알고리즘입니다. $p=1$의 2차원 $(\gamma_1, \beta_1)$ 평면 기준 1회 반복은 4단계로 진행됩니다.
 \begin{enumerate}
-    \item \textbf{자동 전체 측정(Auto Full Measurement)}: 캔버스에 Measure 게이트를 하나도 배치하지 않고 Run을 실행하면, 시스템이 모든 큐비트의 종단에 Measure 게이트를 자동으로 삽입하여 전체 상태를 측정합니다. 특정 큐비트에만 Measure를 배치하면 지정된 큐비트만 측정됩니다.
-    \item \textbf{실험 분기를 위한 Duplicate 규칙}: 이미 Run이 실행되어 Result가 생성된 Design은 실행 이력 보존을 위해 잠금(Lock) 처리됩니다. 새로운 게이트를 추가하거나 구조를 변경하려면 반드시 \textbf{Duplicate(복제)}를 클릭하여 새로운 Design 버전을 분기해야 합니다.
-    \item \textbf{와이어 기반 엔디언 해석}: QubitSquare의 출력 bitstring은 캔버스 최상단 와이어가 맨 왼쪽 비트($q_0$), 아래쪽 와이어가 오른쪽 비트 순으로 1:1 직관 배치됩니다.
+    \item \textbf{심플렉스 구성}: 시작점 $p_0$에 각 축으로 $+\rho$ 이동한 $p_1, p_2$를 더해 3개 점에서 $F$를 평가합니다.
+    \item \textbf{3차원 선형 평면}: 세 점을 지나는 유일한 기울어진 평면 $\hat{F}(\gamma, \beta) = c + g^\top p$를 세웁니다.
+    \item \textbf{신뢰 영역 이동}: 세 점 중 최선점 $p_{\text{best}}$ 중심 반경 $\rho$ 원을 평면 $\hat{F}$ 위로 투영한 타원의 최고점을 바닥으로 내려 시험점 $p_{\text{new}}$를 얻습니다.
+    \item \textbf{채택 또는 반경 축소}: 실제 곡면 값 $F(p_{\text{new}})$가 개선되면 꼭짓점을 교체하고, 평면이 실제 곡면 봉우리를 지나쳐(overshoot) 개선되지 않거나 예측 대비 실제 개선 비율 $r = \frac{F(p_{\text{new}})-F(p_{\text{best}})}{\hat{F}(p_{\text{new}})-F(p_{\text{best}})}$이 미미하면 반경 $\rho$를 줄여 정밀 수렴합니다.
+\end{enumerate}
+
+\begin{cautionbox}{초기 상태 $\ket{s}$와 COBYLA 초기 각도의 구분}
+양자 회로의 초기 상태는 항상 균등 중첩 $\ket{s} = H^{\otimes n}\ket{0}^{\otimes n}$으로 고정입니다. 실전에서 언급하는 ``여러 초기값(multi-start)''은 $\ket{s}$를 바꾸는 것이 아니라, COBYLA가 지역 최댓값에 정체되는 현상을 피하기 위해 \textbf{초기 각도 $(\gamma_0, \beta_0)$}를 여러 지점에서 출발시킨다는 의미입니다.
+\end{cautionbox}
+
+\textbf{TSP(외판원 순회)로의 확장}: Max-Cut은 모든 $2^n$개 비트열이 유효하지만, $N$개 도시 TSP는 $N^2$개 변수 $x_{i,t} \in \{0,1\}$에 ``각 시점 1도시, 각 도시 1회 방문'' 제약이 붙습니다. 이를 페널티 항 $P$로 $H_C$에 더한 QUBO 정식화
+\[
+H_C = H_{\text{거리}} + P\left[\sum_t\left(\sum_i x_{i,t} - 1\right)^2 + \sum_i\left(\sum_t x_{i,t} - 1\right)^2\right]
+\]
+를 구성하면, 이후 $U_C, U_B$ 교대 반복과 COBYLA 최적화 절차는 Max-Cut과 완전히 동일합니다.
+
+% =============================================================================
+\section{2부 실습: QubitSquare 웹 양자 플랫폼 아키텍처와 규칙}
+% =============================================================================
+2부에서는 1부에서 다룬 회로와 산업 최적화 템플릿을 별도 설치 없이 웹 브라우저에서 실행하는 \textbf{QubitSquare} 플랫폼(QPlayer 서버 백엔드)으로 라이브 실습을 진행합니다.
+
+\subsection{6단계 데이터 계층 및 5대 구성 요소}
+\begin{enumerate}
+    \item \textbf{Lab} $\to$ \textbf{Project} $\to$ \textbf{Flow} $\to$ \textbf{Design}(회로 설계) $\to$ \textbf{Result}(불변 실행 스냅샷) $\to$ \textbf{Compare}(최대 8개 Result 병렬 대조).
+    \item 워크스페이스 5대 조각: \texttt{Design}, \texttt{Run}, \texttt{Result}, \texttt{Compare}, \texttt{Export}.
+\end{enumerate}
+
+\begin{notebox}{QubitSquare 실습 필수 규칙 4가지}
+\begin{enumerate}
+    \item \textbf{\texttt{Apply to Flow} $\neq$ Run}: Circuit Editor의 \texttt{Apply to Flow}는 설계를 Flow에 저장하는 버튼이며, 계산 실행은 별도의 \textbf{Run} 제출이 필요합니다.
+    \item \textbf{자동 전체 측정}: 별도 Measure 게이트를 배치하지 않으면 실행 시 모든 큐비트가 자동으로 측정됩니다.
+    \item \textbf{실험 분기용 \texttt{Duplicate}}: 기존 Bell 설계를 덮어쓰지 말고 \texttt{Duplicate}로 복제해 Grover 등을 만들어야 \texttt{Compare}에서 나란히 비교할 수 있습니다.
+    \item \textbf{\texttt{Convert to gates} 비가역 주의}: Max-Cut $\cdot$ TSP 고수준 템플릿을 개별 게이트로 펼치면 다시 템플릿 편집 상태로 되돌릴 수 없으므로 반드시 \texttt{Duplicate} 복제본에서 실행합니다.
 \end{enumerate}
 \end{notebox}
 
 % =============================================================================
-\section{12시간 부트캠프 종합 완성: 4일간의 여정}
+\section{12시간 부트캠프 총정리}
 % =============================================================================
-4주(총 12시간)의 여정을 통해 우리는 양자컴퓨팅의 핵심 3대 기둥을 모두 완성했습니다:
 \begin{itemize}
-    \item \textbf{Day 1 (NumPy 기초)}: Dirac 표기법, 2차원 복소 상태벡터, Born 측정 규칙, 유니터리 가역성($H^2=I$).
-    \item \textbf{Day 2 (NumPy 얽힘)}: 텐서곱($\mathbb{C}^4$), 비분리 얽힘 판별식, CNOT 게이트와 4대 Bell 기저, No-Signaling 정리.
-    \item \textbf{Day 3 (Qiskit 알고리즘)}: Grover 탐색의 2단계 연산자(Oracle \& Diffusion), $O(\sqrt{N})$ 양자 가속 수식 증명.
-    \item \textbf{Day 4 (QubitSquare 실무)}: 노코드 플랫폼을 통한 산업 도메인 문제 회로 조립, 클라우드 연동 및 Compare 분석.
+    \item \textbf{Day 1 (NumPy 상태벡터)}: Dirac 표기법, 2차원 복소 상태벡터, Born 측정 규칙, 6대 유니터리 게이트와 Hadamard 간섭 검증.
+    \item \textbf{Day 2 (다중 큐비트와 얽힘)}: 텐서곱($2^n$ 차원), CNOT과 4대 Bell 기저, 비분리 얽힘 판별식, 부분 측정과 No-Signaling 정리.
+    \item \textbf{Day 3 (Qiskit \& Grover)}: 오라클 $\cdot$ 확산 간섭 증폭의 대수 $\cdot$ 기하 증명, 8-노드 2-색칠 회로, IBM Quantum(\texttt{ibm\_yonsei}) 실측 사례.
+    \item \textbf{Day 4 (QAOA \& QubitSquare)}: 가중치 Max-Cut QAOA, 단열 $\cdot$ 리-트로터 도출, COBYLA 3D 최적화, QubitSquare 웹 플랫폼 종합 실습.
 \end{itemize}
 
 \end{document}
