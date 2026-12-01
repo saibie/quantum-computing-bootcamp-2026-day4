@@ -58,7 +58,7 @@ cd quantum-computing-bootcamp-2026-day4
 
 ## 💡 Day 4 핵심 학습 내용
 - **1부 (75분, QAOA 이론 및 시연)**: 가중치 5노드 Max-Cut, $Z \cdot X$ 역할 및 $H_C, H_B$ 구성, 단열 정리 · 리-트로터 공식, 32개 전체 상태 복소 각도 시연, COBYLA 3D 평면 원리 및 3D 곡면 탐색 시연, TSP 페널티 QUBO 확장
-- **2부 (75분, QubitSquare 라이브 실습)**: 6단계 데이터 계층, Bell 회로 100샷 실행, `Duplicate` 복제 및 2-qubit Grover 1,000샷 실행, `Compare` 다중 비교, Max-Cut · TSP 산업 템플릿(`Convert to gates` 주의)
+- **2부 (75분, QubitSquare 라이브 실습)**: Bell · Grover 재실행을 통한 플랫폼 기본 조작 습득, Max-Cut · TSP 산업 최적화 템플릿 QAOA 실행 및 결과 해석
 
 ---
 

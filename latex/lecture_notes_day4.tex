@@ -84,7 +84,7 @@
 \maketitle
 
 \begin{abstract}
-본 강의노트는 4주 부트캠프의 마지막 날(Day 4) 공식 교재입니다. 1부에서는 가중치 5노드 Max-Cut 문제를 예제로 삼아 $Z\cdot X$ 연산자의 역할, Cost/Mixer 해밀토니안($H_C, H_B$), 단열 정리와 리-트로터 곱 공식을 통한 QAOA 회로 도출, 미분 없는 고전 최적화기 COBYLA의 3차원 선형 근사 원리, 그리고 제약 조건이 있는 TSP로의 확장을 다룹니다. 2부에서는 웹 기반 노코드 양자 플랫폼 \textbf{QubitSquare}의 6단계 계층, QPlayer 서버 실행 파이프라인, 3대 편집 규칙, \texttt{Compare} 다중 분석 및 산업 최적화 템플릿 활용법을 정리합니다.
+본 강의노트는 4주 부트캠프의 마지막 날(Day 4) 공식 교재입니다. 1부에서는 가중치 5노드 Max-Cut 문제를 예제로 삼아 $Z\cdot X$ 연산자의 역할, Cost/Mixer 해밀토니안($H_C, H_B$), 단열 정리와 리-트로터 곱 공식을 통한 QAOA 회로 도출, 미분 없는 고전 최적화기 COBYLA의 3차원 선형 근사 원리, 그리고 제약 조건이 있는 TSP로의 확장을 다룹니다. 2부에서는 웹 기반 노코드 양자 플랫폼 \textbf{QubitSquare}에서 2$\sim$3일차의 Bell $\cdot$ Grover 회로를 재실행하며 기본 조작을 익힌 뒤, Max-Cut $\cdot$ TSP 산업 최적화 템플릿으로 QAOA 실습을 진행합니다.
 \end{abstract}
 
 \vspace{0.3cm}
@@ -92,7 +92,7 @@
 \begin{notebox}{Day 4 구성 요약 (HTML 슬라이드 \texttt{day4\_slides.html} 연계)}
 \begin{enumerate}
     \item \textbf{1부 (75분, QAOA \& COBYLA 이론 $\cdot$ 시연)}: 가중치 5노드 Max-Cut, $H_C\cdot H_B$ 구성, 단열 정리와 리-트로터 공식, 32개 전체 상태 복소 각도 시연, COBYLA 3D 곡면 $\cdot$ 평면 탐색, TSP 페널티 QUBO 확장.
-    \item \textbf{2부 (75분, QubitSquare 라이브 실습)}: 웹 브라우저 드래그 앤 드롭 회로 조립(Bell 100샷, \texttt{Duplicate} 복제 및 Grover 1,000샷), \texttt{Compare} 표본 오차 비교, Max-Cut $\cdot$ TSP 산업 템플릿 실행.
+    \item \textbf{2부 (75분, QubitSquare 라이브 실습)}: Bell $\cdot$ Grover 재실행으로 플랫폼 조작 습득, Max-Cut $\cdot$ TSP 산업 최적화 템플릿 QAOA 실행 및 결과 해석.
 \end{enumerate}
 \end{notebox}
 
@@ -159,22 +159,20 @@ H_C = H_{\text{거리}} + P\left[\sum_t\left(\sum_i x_{i,t} - 1\right)^2 + \sum_
 를 구성하면, 이후 $U_C, U_B$ 교대 반복과 COBYLA 최적화 절차는 Max-Cut과 완전히 동일합니다.
 
 % =============================================================================
-\section{2부 실습: QubitSquare 웹 양자 플랫폼 아키텍처와 규칙}
+\section{2부 실습: QubitSquare 웹 양자 플랫폼 실습 안내}
 % =============================================================================
-2부에서는 1부에서 다룬 회로와 산업 최적화 템플릿을 별도 설치 없이 웹 브라우저에서 실행하는 \textbf{QubitSquare} 플랫폼(QPlayer 서버 백엔드)으로 라이브 실습을 진행합니다.
+2부에서는 1부에서 다룬 QAOA 최적화와 2$\sim$3일차 회로를 별도 설치 없이 웹 브라우저에서 실행하는 \textbf{QubitSquare} 플랫폼(QPlayer 서버 백엔드)으로 라이브 실습을 진행합니다.
 
-\subsection{6단계 데이터 계층 및 5대 구성 요소}
 \begin{enumerate}
-    \item \textbf{Lab} $\to$ \textbf{Project} $\to$ \textbf{Flow} $\to$ \textbf{Design}(회로 설계) $\to$ \textbf{Result}(불변 실행 스냅샷) $\to$ \textbf{Compare}(최대 8개 Result 병렬 대조).
-    \item 워크스페이스 5대 조각: \texttt{Design}, \texttt{Run}, \texttt{Result}, \texttt{Compare}, \texttt{Export}.
+    \item \textbf{Bell $\cdot$ Grover 재실행}: 2$\sim$3일차에서 다룬 2-qubit Bell 및 Grover 회로를 마우스로 조립 $\cdot$ 실행하며 플랫폼의 기본 작업 흐름을 자연스럽게 익힙니다.
+    \item \textbf{Max-Cut $\cdot$ TSP 템플릿 실습}: 1부 이론과 연계된 가중치 Max-Cut 및 TSP 템플릿을 로드 $\cdot$ 실행하고, 측정 분포와 최적해가 일치하는지 해석합니다.
 \end{enumerate}
 
-\begin{notebox}{QubitSquare 실습 필수 규칙 4가지}
+\begin{notebox}{QubitSquare 실습 시 주의 사항 3가지}
 \begin{enumerate}
     \item \textbf{\texttt{Apply to Flow} $\neq$ Run}: Circuit Editor의 \texttt{Apply to Flow}는 설계를 Flow에 저장하는 버튼이며, 계산 실행은 별도의 \textbf{Run} 제출이 필요합니다.
     \item \textbf{자동 전체 측정}: 별도 Measure 게이트를 배치하지 않으면 실행 시 모든 큐비트가 자동으로 측정됩니다.
-    \item \textbf{실험 분기용 \texttt{Duplicate}}: 기존 Bell 설계를 덮어쓰지 말고 \texttt{Duplicate}로 복제해 Grover 등을 만들어야 \texttt{Compare}에서 나란히 비교할 수 있습니다.
-    \item \textbf{\texttt{Convert to gates} 비가역 주의}: Max-Cut $\cdot$ TSP 고수준 템플릿을 개별 게이트로 펼치면 다시 템플릿 편집 상태로 되돌릴 수 없으므로 반드시 \texttt{Duplicate} 복제본에서 실행합니다.
+    \item \textbf{\texttt{Convert to gates} 비가역 주의}: Max-Cut $\cdot$ TSP 고수준 템플릿을 개별 게이트로 펼치면 다시 템플릿 편집 화면으로 되돌릴 수 없으므로 주의합니다.
 \end{enumerate}
 \end{notebox}
 

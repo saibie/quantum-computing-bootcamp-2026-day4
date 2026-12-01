@@ -415,7 +415,7 @@
           <td><strong>2부 (실습)</strong></td>
           <td>75분</td>
           <td>
-            QubitSquare 웹 화면 라이브 실습 (Bell &middot; Grover &middot; Compare &middot; Max-Cut/TSP 템플릿) 및 4일차 총정리
+            QubitSquare 웹 화면 라이브 실습 (Bell &middot; Grover 재실행 &rarr; Max-Cut &middot; TSP 템플릿 QAOA 실습) 및 4일차 총정리
           </td>
         </tr>
       </tbody>
@@ -934,26 +934,25 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <section class="slide" data-section="2부: QubitSquare 실습">
   <div class="slide-header">
     <h2>2부 실습 전환: QubitSquare 웹 플랫폼 라이브 실습</h2>
-    <div class="slide-sub">강사 시연 화면을 따라 웹 브라우저에서 직접 회로 조립 &middot; 서버 실행 &middot; 템플릿 탐색 진행</div>
+    <div class="slide-sub">웹 브라우저에서 Bell &middot; Grover를 재실행하며 조작을 익히고, Max-Cut &middot; TSP 템플릿으로 QAOA 실습 진행</div>
   </div>
   <div class="slide-content">
     <div class="grid-2">
       <div class="box box-blue">
-        <div class="box-title">실습 진행 순서 (75분)</div>
+        <div class="box-title">실습 흐름</div>
         <ol class="tight-list">
-          <li><strong>환경 접속</strong>: 웹 로그인, Lab &rarr; Project &rarr; Flow &rarr; Design 구조 확인</li>
-          <li><strong>Bell 회로 &amp; 100 shots</strong>: 마우스 조립 후 QPlayer 서버 실행 및 분포 확인</li>
-          <li><strong>Duplicate &amp; Grover</strong>: 설계 복제 후 2-Qubit Grover 1,000 shots 실행</li>
-          <li><strong>Compare 분석</strong>: 100 vs 1,000 shots 표본 오차 및 Bell vs Grover 대조</li>
-          <li><strong>산업 템플릿</strong>: Max-Cut &middot; TSP 템플릿 로드 및 실행</li>
+          <li><strong>웹 접속</strong>: QubitSquare 로그인 및 작업 공간 확인</li>
+          <li><strong>Bell &middot; Grover 재실행</strong>: 2&ndash;3일차 회로를 직접 조립&middot;실행하며 플랫폼 조작 습득</li>
+          <li><strong>Max-Cut 템플릿 실습</strong>: 1부에서 다룬 가중치 그래프와 QAOA 최적화 결과 확인</li>
+          <li><strong>TSP 템플릿 실습</strong>: 제약 조건이 포함된 외판원 문제 실행 및 회로 구조 확인</li>
         </ol>
       </div>
       <div class="box box-alert">
-        <div class="box-title">실습 중 주의 사항 3가지</div>
+        <div class="box-title">실습 중 주의 사항</div>
         <ul class="tight-list">
           <li><code>Apply to Flow</code>는 설계 저장이며, 계산 실행은 별도 <strong>Run</strong> 필요</li>
-          <li>QubitSquare는 모든 큐비트를 자동 측정 (측정 게이트 별도 배치 불필요)</li>
-          <li><code>Convert to gates</code>는 비가역 변환이므로 반드시 <strong>Duplicate</strong> 복제 후 실행</li>
+          <li>측정 게이트를 따로 두지 않아도 실행 시 모든 큐비트가 자동 측정됨</li>
+          <li><code>Convert to gates</code>는 템플릿으로 되돌릴 수 없는 비가역 변환임</li>
         </ul>
       </div>
     </div>
